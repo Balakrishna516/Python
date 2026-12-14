@@ -138,6 +138,7 @@ super()---->CONSTRUCTOR Overriding
 ---->super().__init__(args) --->calls superclass Constructor with args
 -----> super().method() --->calls superclass Method...
 '''
+'''
 class Father:
     """Father Class will have some Property Value"""
     def __init__(self):
@@ -154,3 +155,139 @@ class Kid(Father):
 k=Kid()
 k.kid_property()
 k.father_property()
+'''
+#Calling Superclass Constructor With Arguments
+'''
+class Father:
+    """Father Class will have some Property Value"""
+    def __init__(self,fproperty):
+        self.fproperty = fproperty
+    def father_property(self):
+        print(f"father Property is {self.fproperty}")
+class Kid(Father):
+    def __init__(self,kproperty,fproperty):
+        self.kproperty =kproperty
+        super().__init__(fproperty) #Calling Superclass Consttructor With attributes
+    def kid_property(self):
+         print(f"kid own property is {self.kproperty}")
+         print(f"kid final property is {self.kproperty + self.fproperty}")
+data = Kid(500000,1000000)
+data.kid_property()
+data.father_property()
+
+
+#Now Let us understand ----> Method Overriding ----> What if parent Class And CHILD has Same Instance Method names,
+#Now it overRides So it Avoid #we can either Change the method name or use Super().method()
+
+#Area Calculation Scenarios
+
+class Square:
+    """Square Area Calculation with Constructor and the method Overriding"""
+    def __init__(self,x):
+        self.x =x #Instance attributes
+        #instance Method
+    def sarea(self):
+        print(f"Area of Square is {self.x * self.x}")
+class Rectangle(Square):
+    """Rectangle is childclass"""
+    def __init__(self,x,y):
+        super().__init__(x) #Calling SuperClass Constructor
+        self.y=y
+    def rarea(self):
+        print(f"Area of the Rectangle is {self.x * self.y}")
+cal = Rectangle(7,5)
+print(dir(cal))
+cal.rarea()
+cal.sarea()
+'''
+
+#Now in above Case make Method names as Same....
+'''
+class Square:
+    """Square Area Calculation with Constructor and the method Overriding"""
+    def __init__(self,x):
+        self.x =x #Instance attributes
+        #instance Method
+    def area(self):
+        print(f"Area of Square is {self.x * self.x}")
+class Rectangle(Square):
+    """Rectangle is childclass"""
+    def __init__(self,x,y):
+        super().__init__(x) #Calling SuperClass Constructor
+        self.y=y
+    def area(self):
+        #super().area() #CAlling SuperClass Method
+        print(f"Area of the Rectangle is {self.x * self.y}")
+        super().area()
+
+#f= Rectangle(7,8)
+#print(dir(cal))
+#f.area()
+x,y = map(float,input("enter the values:").split(","))
+result = Rectangle(x,y)
+result.area()
+'''
+
+#Multiple Inheritance ---> One Child Class Acquiring Propertied From Multiple parent Classes....
+'''
+Class BaseClass1:
+        pass
+Class BaseClass2:
+        pass
+Class BaseClass3(BaseClass1,BaseClass2):
+       pass
+'''
+
+#Whatsapp Scenario:
+'''
+class Users:
+    """users with simple Feature"""
+    def send_message(self):
+        print("Sending Message")
+
+class Notifications:
+    """USers sending NOtifications"""
+    def notification(self):
+        print("Notification SENT")
+class PremiumUsers(Users,Notifications):
+    """premium user"""
+    def Premium(self):
+        print("Accessing Premium Features")
+u1 = PremiumUsers()
+u1.send_message()
+u1.notification()
+u1.Premium()
+'''
+
+#OUTPUT:
+'''
+Sending Message
+Notification SENT
+Accessing Premium Features
+'''
+#MultiLevel ---> One Class Acquires Properties From ANother Class in Level by Level
+'''
+class Grandparent:
+         pass
+class parent(Grandparent):
+         pass
+class Child(Parent):
+        pass
+'''
+class Users:
+    def make_calls(self):
+        print("Making Viedo calls")
+class BusinessUsers(Users):
+    def create_catalog(self):
+        print("Display Catalog")
+class VerifiedBusinessUsers (BusinessUsers):
+    def verification_badge(self):
+        print("Blue Ticket Verified")
+user1 = VerifiedBusinessUsers()
+user1.make_calls()
+user1.create_catalog()
+user1.verification_badge()
+user2 = BusinessUsers()
+user2.create_catalog()
+user2.make_calls()
+
